@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="page-header">
+    <h2>My Expenses</h2>
+    <a href="{{ url_for('add_expense') }}" class="btn">+ Add Expense</a>
+</div>
+
+{% if expenses %}
+
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Amount(GHS)</th>
+            <th>Date</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for expense in expenses %}
+        <tr>
+            <td>{{ expense['title'] }}</td>
+            <td>{{ expense['amount'] }}</td>
+            <td>{{ expense['category'] }}</td>
+            <td>{{ expense['date'] }}</td>
+            <td>{{ expense['notes']|e }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% else %}
+<p class="empty">No expenses yet.Add your first one!</p>
+{% endif %}
+
+{% endblock %}
