@@ -2,6 +2,11 @@
 
 {% block content %}
 
+{% if session.get('success_message') %}
+<div class="success-message">
+    {{ session.pop('success_message') }}
+</div>
+{% endif %}
 <div class="page-header">
     <h2>My Expenses</h2>
     <a href="{{ url_for('add_expense') }}" class="btn">+ Add Expense</a>
@@ -21,9 +26,9 @@
     <tbody>
         {% for expense in expenses %}
         <tr>
-            <td>{{ expense['title'] }}</td>
+            <td>{{ expense['title']|e  }}</td>
             <td>{{ expense['amount'] }}</td>
-            <td>{{ expense['category'] }}</td>
+            <td>{{ expense['category']|e }}</td>
             <td>{{ expense['date'] }}</td>
             <td>{{ expense['notes']|e }}</td>
         </tr>

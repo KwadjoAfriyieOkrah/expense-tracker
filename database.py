@@ -1,10 +1,15 @@
 import sqlite3
 
 def get_db_connection():
-    conn = sqlite3.connect('expenses.db')
-    conn.row_factory = sqlite3.Row
-    return conn 
-
+    try:
+        conn = sqlite3.connect('expenses.db')
+        conn.row_factory = sqlite3.Row
+        return conn 
+    except sqlite3.Error as e:
+        print(f"Database connection failed: {e}")
+        return None
+    
+    
 def init_db():
     conn = get_db_connection()
     cursor = conn.cursor()
